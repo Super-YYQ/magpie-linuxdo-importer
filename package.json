@@ -1,6 +1,6 @@
 {
   "name": "magpie-linuxdo-importer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Tampermonkey userscript: select API share text on linux.do and open magpie import deeplink (with model auto-detect)",
   "type": "module",
