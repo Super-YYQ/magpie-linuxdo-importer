@@ -1466,41 +1466,7 @@ function inspectEndpoint(value) {
   if (url.search || url.hash) {
     return { valid: false, warning: null, error: 'base URL 不得携带 query 或 fragment' }
   }
-  // magpie refuses plain http outside this machine / the local network outright,
-  // so block it here instead of shipping a link the app will reject.
-  if (url.protocol === 'http:' && !isLocalNetworkHostname(url.hostname)) {
-    return {
-      valid: false,
-      warning: null,
-      error: '非本机 HTTP 地址：magpie 仅接受 https（或本机/局域网 http）',
-    }
-  }
   return { valid: true, warning: null, error: null }
-}
-
-function isLoopbackHostname(hostname) {
-  const host = String(hostname || '')
-    .toLowerCase()
-    .replace(/^\[|\]$/g, '')
-    .replace(/\.$/, '')
-  if (host === 'localhost' || host.endsWith('.localhost')) return true
-  if (host === '::1' || host === '0:0:0:0:0:0:0:1') return true
-  return /^127(?:\.\d{1,3}){0,3}$/.test(host)
-}
-
-/** http is acceptable to this machine, the loopback, private ranges and *.local. */
-function isLocalNetworkHostname(hostname) {
-  const host = String(hostname || '')
-    .toLowerCase()
-    .replace(/^\[|\]$/g, '')
-    .replace(/\.$/, '')
-  if (isLoopbackHostname(host)) return true
-  if (host.endsWith('.local')) return true
-  // IPv4 private ranges: 10.x / 192.168.x / 172.16–31.x
-  if (/^10\.\d{1,3}(\.\d{1,3}){0,2}$/.test(host)) return true
-  if (/^192\.168\.\d{1,3}(\.\d{1,3})?$/.test(host)) return true
-  if (/^172\.(1[6-9]|2\d|3[01])\.\d{1,3}(\.\d{1,3})?$/.test(host)) return true
-  return false
 }
 
 function pickProviderFields(obj) {

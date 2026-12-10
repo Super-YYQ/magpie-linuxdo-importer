@@ -61,7 +61,7 @@ magpie 的深链按协议区分地址：`chat`（OpenAI Chat Completions，通�
 | `https://relay.example.com`（根路径） | 同时作为 chat 和 anthropic，由 magpie 按需使用 |
 | 火山方舟 `/api/coding` 与 `/api/coding/v3` | 分别识别为 anthropic 与 chat，互为补充 |
 
-地址要求与 magpie 一致：仅接受 HTTPS，HTTP 只允许本机与局域网（localhost、`*.local`、回环及内网 IP）；带查询参数、锚点或账号密码的地址会被阻止。
+地址要求与 magpie 一致：接受 HTTP 与 HTTPS；带查询参数、锚点或账号密码的地址会被阻止。
 
 ### 模型列表
 
@@ -106,7 +106,7 @@ key（Base64）：c2stYW50LWFwaTAzLVRFU1RPTkxZLXJlYWRtZS1maXh0dXJl
 - **本地解析**：不上传或在线验证 Key，也不监听剪贴板内容。
 - **脱敏显示**：确认卡隐藏 Key 中间部分；只有主动点击复制图标或“复制深链”时，才会写入剪贴板。
 - **参数检查**：风险深链参数（`website`、`keys`、`icon`）和未知参数默认不携带，需要显式勾选才进入深链。
-- **地址校验**：仅接受 HTTPS（本机/局域网 HTTP 除外）；带凭据、查询参数或锚点的地址会被阻止，与 magpie 的校验规则一致。
+- **地址校验**：接受 HTTP 与 HTTPS；带凭据、查询参数或锚点的地址会被阻止，与 magpie 的校验规则一致。
 - **长度限制**：选区超过 64 KiB 时只解析开头和结尾，并提示中间内容已省略。最终深链最多 8,000 个字符，超限时不能复制或打开。
 - **保密建议**：导入前核对地址和配置来源；截图、Issue 和提交记录中不要包含真实 Key。
 

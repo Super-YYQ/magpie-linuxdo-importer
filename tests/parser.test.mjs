@@ -1111,17 +1111,15 @@ describe('buildDeeplink · magpie rules', () => {
     }
   })
 
-  it('allows http only for local/lAN hosts (magpie rule), blocks otherwise', () => {
-    assert.doesNotThrow(() =>
-      buildDeeplink({ ...base, chat: 'http://127.0.0.1:8080/v1' }, {}),
-    )
-    assert.doesNotThrow(() =>
-      buildDeeplink({ ...base, chat: 'http://192.168.1.10:3000/v1' }, {}),
-    )
-    assert.throws(
-      () => buildDeeplink({ ...base, chat: 'http://relay.example.invalid/v1' }, {}),
-      /非本机|https/,
-    )
+  it('allows plain http endpoints for local and public hosts', () => {
+    for (const chat of [
+      'http://127.0.0.1:8080/v1',
+      'http://192.168.1.10:3000/v1',
+      'http://relay.example.invalid/v1',
+    ]) {
+      const link = buildDeeplink({ ...base, chat }, {})
+      assert.equal(new URL(link).searchParams.get('chat'), chat, `chat=${chat}`)
+    }
   })
 
   it('rejects oversized or control-character keys (magpie limits)', () => {
