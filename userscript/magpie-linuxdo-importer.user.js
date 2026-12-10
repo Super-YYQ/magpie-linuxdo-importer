@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Magpie Importer for linux.do
 // @namespace    https://github.com/Super-YYQ/magpie-linuxdo-importer
-// @version      1.0.0
+// @version      1.0.1
 // @description  选中 linux.do 分享文本，一键导入 magpie（解析中转/厂商配置，生成 magpie://import 深链）
 // @author       Magpie Importer Contributors
 // @match        https://linux.do/*
@@ -1015,29 +1015,7 @@ ${appended.join("\n")}`;
     if (url.search || url.hash) {
       return { valid: false, warning: null, error: "base URL \u4E0D\u5F97\u643A\u5E26 query \u6216 fragment" };
     }
-    if (url.protocol === "http:" && !isLocalNetworkHostname(url.hostname)) {
-      return {
-        valid: false,
-        warning: null,
-        error: "\u975E\u672C\u673A HTTP \u5730\u5740\uFF1Amagpie \u4EC5\u63A5\u53D7 https\uFF08\u6216\u672C\u673A/\u5C40\u57DF\u7F51 http\uFF09"
-      };
-    }
     return { valid: true, warning: null, error: null };
-  }
-  function isLoopbackHostname(hostname) {
-    const host = String(hostname || "").toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
-    if (host === "localhost" || host.endsWith(".localhost")) return true;
-    if (host === "::1" || host === "0:0:0:0:0:0:0:1") return true;
-    return /^127(?:\.\d{1,3}){0,3}$/.test(host);
-  }
-  function isLocalNetworkHostname(hostname) {
-    const host = String(hostname || "").toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
-    if (isLoopbackHostname(host)) return true;
-    if (host.endsWith(".local")) return true;
-    if (/^10\.\d{1,3}(\.\d{1,3}){0,2}$/.test(host)) return true;
-    if (/^192\.168\.\d{1,3}(\.\d{1,3})?$/.test(host)) return true;
-    if (/^172\.(1[6-9]|2\d|3[01])\.\d{1,3}(\.\d{1,3})?$/.test(host)) return true;
-    return false;
   }
   function pickProviderFields(obj) {
     var _a;
@@ -1931,7 +1909,7 @@ ${appended.join("\n")}`;
   }
 
   // userscript/ui-main.js
-  var SCRIPT_VERSION = "1.0.0";
+  var SCRIPT_VERSION = "1.0.1";
   var ROOT_ID = "mp-ld-root";
   var Z = 2147483e3;
   var lastSelectionText = "";
